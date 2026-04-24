@@ -1,0 +1,191 @@
+<% content_for :title, @child.name %>
+
+<div class="mb-4">
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><%= link_to "子ども一覧", children_path %></li>
+      <li class="breadcrumb-item active"><%= @child.name %></li>
+    </ol>
+  </nav>
+  <div class="d-flex justify-content-between align-items-start">
+    <div>
+      <h2 class="fw-bold text-primary mb-1"><i class="bi bi-person-fill me-2"></i><%= @child.name %></h2>
+      <p class="text-muted mb-0"><%= @child.name_kana %></p>
+    </div>
+    <div class="d-flex gap-2">
+      <%= link_to edit_child_path(@child), class: "btn btn-outline-secondary" do %>
+        <i class="bi bi-pencil me-1"></i>編集
+      <% end %>
+      <%= button_to @child, method: :delete,
+          form: { data: { turbo_confirm: "「#{@child.name}」の情報をすべて削除しますか？" } },
+          class: "btn btn-outline-danger" do %>
+        <i class="bi bi-trash me-1"></i>削除
+      <% end %>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-md-4">
+    <div class="card border-0 shadow-sm h-100">
+      <div class="card-header bg-primary text-white fw-bold">
+        <i class="bi bi-person-badge me-2"></i>基本情報
+      </div>
+      <div class="card-body">
+        <dl class="row mb-0">
+          <dt class="col-5 text-muted">生年月日</dt>
+          <dd class="col-7"><%= @child.birthdate&.strftime("%Y年%m月%d日") || "—" %></dd>
+
+          <dt class="col-5 text-muted">年齢</dt>
+          <dd class="col-7"><%= @child.age ? "#{@child.age}歳" : "—" %></dd>
+
+          <dt class="col-5 text-muted">性別</dt>
+          <dd class="col-7"><%= @child.gender.presence || "—" %></dd>
+
+          <dt class="col-5 text-muted">在籍状況</dt>
+          <dd class="col-7">
+            <% status_class = case @child.status
+               when "在籍" then "bg-success"
+               when "退籍" then "bg-secondary"
+               when "休籍" then "bg-warning"
+               else "bg-light text-dark border"
+               end %>
+            <span class="badge <%= status_class %>"><%= @child.status.presence || "未設定" %></span>
+          </dd>
+
+          <dt class="col-5 text-muted">郵便番号</dt>
+          <dd class="col-7"><%= @child.postal_code.presence || "—" %></dd>
+
+          <dt class="col-5 text-muted">住所</dt>
+          <dd class="col-7"><%= @child.address.presence || "—" %></dd>
+        </dl>
+        <% if @child.notes.present? %>
+          <hr>
+          <p class="text-muted mb-1 small fw-semibold">備考</p>
+          <p class="mb-0"><%= @child.notes %></p>
+        <% end %>
+      </div>
+    </div>
+
+    <div class="card border-0 shadow-sm mt-4">
+      <div class="card-header bg-success text-white fw-bold">
+        <i class="bi bi-people me-2"></i>保護者情報
+      </div>
+      <div class="card-body p-0">
+        <% if @guardians.any? %>
+          <ul class="list-group list-group-flush">
+            <% @guardians.each do |guardian| %>
+              <li class="list-group-item">
+                <div class="fw-semibold"><%= guardian.name %> <span class="badge bg-light text-dark border"><%= guardian.relationship %></span></div>
+                <small class="text-muted"><i class="bi bi-telephone me-1"></i><%= guardian.phone.presence || "—" %></small>
+              </li>
+            <% end %>
+          </ul>
+        <% else %>
+          <p class="text-muted p-3 mb-0">保護者情報がありません</p>
+        <% end %>
+      </div>
+      <div class="card-footer">
+        <%= link_to new_child_guardian_path(@child), class: "btn btn-sm btn-success w-100" do %>
+          <i class="bi bi-person-plus me-1"></i>保護者を追加
+        <% end %>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-8">
+    <div class="card border-0 shadow-sm mb-4">
+      <div class="card-header bg-info text-white fw-bold d-flex justify-content-between align-items-center">
+        <span><i class="bi bi-journal-text me-2"></i>支援記録（直近5件）</span>
+        <%= link_to new_child_support_record_path(@child), class: "btn btn-sm btn-light" do %>
+          <i class="bi bi-plus-lg me-1"></i>追加
+        <% end %>
+      </div>
+      <div class="card-body p-0">
+        <% if @support_records.any? %>
+          <div class="table-responsive">
+            <table class="table table-hover mb-0">
+              <thead class="table-light">
+                <tr>
+                  <th>日付</th>
+                  <th>カテゴリ</th>
+                  <th>担当者</th>
+                  <th>内容</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                <% @support_records.each do |record| %>
+                  <tr>
+                    <td><%= record.support_date&.strftime("%Y/%m/%d") %></td>
+                    <td><span class="badge bg-secondary"><%= record.category %></span></td>
+                    <td><%= record.staff_name %></td>
+                    <td><%= record.content.truncate(30) %></td>
+                    <td><%= link_to "詳細", record, class: "btn btn-sm btn-outline-info" %></td>
+                  </tr>
+                <% end %>
+              </tbody>
+            </table>
+          </div>
+        <% else %>
+          <p class="text-muted p-3">支援記録がありません</p>
+        <% end %>
+      </div>
+      <div class="card-footer">
+        <%= link_to child_support_records_path(@child), class: "btn btn-sm btn-outline-info" do %>
+          すべての支援記録を見る
+        <% end %>
+      </div>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+      <div class="card-header bg-warning text-white fw-bold d-flex justify-content-between align-items-center">
+        <span><i class="bi bi-heart-pulse me-2"></i>健康記録（直近5件）</span>
+        <%= link_to new_child_health_record_path(@child), class: "btn btn-sm btn-light" do %>
+          <i class="bi bi-plus-lg me-1"></i>追加
+        <% end %>
+      </div>
+      <div class="card-body p-0">
+        <% if @health_records.any? %>
+          <div class="table-responsive">
+            <table class="table table-hover mb-0">
+              <thead class="table-light">
+                <tr>
+                  <th>日付</th>
+                  <th>体調</th>
+                  <th>身長</th>
+                  <th>体重</th>
+                  <th>体温</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                <% @health_records.each do |record| %>
+                  <tr>
+                    <td><%= record.record_date&.strftime("%Y/%m/%d") %></td>
+                    <td>
+                      <span class="badge <%= record.condition == '良好' ? 'bg-success' : record.condition == '不良' ? 'bg-danger' : 'bg-warning' %>">
+                        <%= record.condition %>
+                      </span>
+                    </td>
+                    <td><%= record.height ? "#{record.height}cm" : "—" %></td>
+                    <td><%= record.weight ? "#{record.weight}kg" : "—" %></td>
+                    <td><%= record.temperature ? "#{record.temperature}℃" : "—" %></td>
+                    <td><%= link_to "詳細", record, class: "btn btn-sm btn-outline-warning" %></td>
+                  </tr>
+                <% end %>
+              </tbody>
+            </table>
+          </div>
+        <% else %>
+          <p class="text-muted p-3">健康記録がありません</p>
+        <% end %>
+      </div>
+      <div class="card-footer">
+        <%= link_to child_health_records_path(@child), class: "btn btn-sm btn-outline-warning" do %>
+          すべての健康記録を見る
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>

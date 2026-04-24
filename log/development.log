@@ -1,0 +1,118 @@
+  [1m[35m (0.9ms)[0m  [1m[35mCREATE TABLE "schema_migrations" ("version" varchar NOT NULL PRIMARY KEY) /*application='ChildrenSupport'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TABLE "ar_internal_metadata" ("key" varchar NOT NULL PRIMARY KEY, "value" varchar, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL) /*application='ChildrenSupport'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.2ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='ChildrenSupport'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Create (0.2ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('environment', 'development', '2026-04-24 00:04:05.456619', '2026-04-24 00:04:05.456622') RETURNING "key" /*application='ChildrenSupport'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='ChildrenSupport'*/[0m
+Migrating to CreateChildren (20260424000352)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='ChildrenSupport'*/[0m
+  [1m[35m (0.9ms)[0m  [1m[35mCREATE TABLE "children" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "name" varchar, "name_kana" varchar, "birthdate" date, "gender" varchar, "postal_code" varchar, "address" varchar, "notes" text, "status" varchar, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL) /*application='ChildrenSupport'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260424000352') RETURNING "version" /*application='ChildrenSupport'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='ChildrenSupport'*/[0m
+Migrating to CreateGuardians (20260424000357)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='ChildrenSupport'*/[0m
+  [1m[35m (0.8ms)[0m  [1m[35mCREATE TABLE "guardians" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "child_id" integer NOT NULL, "name" varchar, "name_kana" varchar, "relationship" varchar, "phone" varchar, "email" varchar, "address" varchar, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL, CONSTRAINT "fk_rails_0cf87e0546"
+FOREIGN KEY ("child_id")
+  REFERENCES "children" ("id")
+) /*application='ChildrenSupport'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_guardians_on_child_id" ON "guardians" ("child_id") /*application='ChildrenSupport'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260424000357') RETURNING "version" /*application='ChildrenSupport'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='ChildrenSupport'*/[0m
+Migrating to CreateSupportRecords (20260424000358)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='ChildrenSupport'*/[0m
+  [1m[35m (0.8ms)[0m  [1m[35mCREATE TABLE "support_records" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "child_id" integer NOT NULL, "staff_name" varchar, "support_date" date, "category" varchar, "content" text, "result" text, "next_action" text, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL, CONSTRAINT "fk_rails_d8a73d4145"
+FOREIGN KEY ("child_id")
+  REFERENCES "children" ("id")
+) /*application='ChildrenSupport'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_support_records_on_child_id" ON "support_records" ("child_id") /*application='ChildrenSupport'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260424000358') RETURNING "version" /*application='ChildrenSupport'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='ChildrenSupport'*/[0m
+Migrating to CreateHealthRecords (20260424000359)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='ChildrenSupport'*/[0m
+  [1m[35m (0.8ms)[0m  [1m[35mCREATE TABLE "health_records" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "child_id" integer NOT NULL, "record_date" date, "height" decimal, "weight" decimal, "temperature" decimal, "condition" varchar, "notes" text, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL, CONSTRAINT "fk_rails_9991bf72dc"
+FOREIGN KEY ("child_id")
+  REFERENCES "children" ("id")
+) /*application='ChildrenSupport'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_health_records_on_child_id" ON "health_records" ("child_id") /*application='ChildrenSupport'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260424000359') RETURNING "version" /*application='ChildrenSupport'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='ChildrenSupport'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='ChildrenSupport'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='ChildrenSupport'*/[0m
+  [1m[36mChild Load (0.2ms)[0m  [1m[34mSELECT "children".* FROM "children" /*application='ChildrenSupport'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='ChildrenSupport'*/[0m
+  [1m[36mChild Create (1.0ms)[0m  [1m[32mINSERT INTO "children" ("name", "name_kana", "birthdate", "gender", "postal_code", "address", "notes", "status", "created_at", "updated_at") VALUES ('田中 太郎', 'タナカ タロウ', '2015-04-10', '男', '160-0022', '東京都新宿区新宿1-1-1', '活発で友達が多い', '在籍', '2026-04-24 00:10:04.550901', '2026-04-24 00:10:04.550901') RETURNING "id" /*application='ChildrenSupport'*/[0m
+  [1m[36mTRANSACTION (1.4ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='ChildrenSupport'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='ChildrenSupport'*/[0m
+  [1m[36mChild Create (1.1ms)[0m  [1m[32mINSERT INTO "children" ("name", "name_kana", "birthdate", "gender", "postal_code", "address", "notes", "status", "created_at", "updated_at") VALUES ('鈴木 花子', 'スズキ ハナコ', '2016-07-22', '女', '150-0001', '東京都渋谷区神宮前1-2-3', '絵を描くのが得意', '在籍', '2026-04-24 00:10:04.556850', '2026-04-24 00:10:04.556850') RETURNING "id" /*application='ChildrenSupport'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='ChildrenSupport'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='ChildrenSupport'*/[0m
+  [1m[36mChild Create (0.7ms)[0m  [1m[32mINSERT INTO "children" ("name", "name_kana", "birthdate", "gender", "postal_code", "address", "notes", "status", "created_at", "updated_at") VALUES ('佐藤 健太', 'サトウ ケンタ', '2014-01-15', '男', '130-0001', '東京都墨田区吾妻橋1-3-5', '算数が得意', '在籍', '2026-04-24 00:10:04.559549', '2026-04-24 00:10:04.559549') RETURNING "id" /*application='ChildrenSupport'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='ChildrenSupport'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='ChildrenSupport'*/[0m
+  [1m[36mChild Create (0.8ms)[0m  [1m[32mINSERT INTO "children" ("name", "name_kana", "birthdate", "gender", "postal_code", "address", "notes", "status", "created_at", "updated_at") VALUES ('山田 さくら', 'ヤマダ サクラ', '2017-03-05', '女', '170-0001', '東京都豊島区西池袋1-4-2', '音楽が好き', '在籍', '2026-04-24 00:10:04.561882', '2026-04-24 00:10:04.561882') RETURNING "id" /*application='ChildrenSupport'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='ChildrenSupport'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='ChildrenSupport'*/[0m
+  [1m[36mChild Create (0.8ms)[0m  [1m[32mINSERT INTO "children" ("name", "name_kana", "birthdate", "gender", "postal_code", "address", "notes", "status", "created_at", "updated_at") VALUES ('中村 大輝', 'ナカムラ ダイキ', '2013-09-30', '男', '110-0001', '東京都台東区谷中1-5-3', 'スポーツ万能', '休籍', '2026-04-24 00:10:04.564269', '2026-04-24 00:10:04.564269') RETURNING "id" /*application='ChildrenSupport'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='ChildrenSupport'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='ChildrenSupport'*/[0m
+  [1m[36mChild Create (0.8ms)[0m  [1m[32mINSERT INTO "children" ("name", "name_kana", "birthdate", "gender", "postal_code", "address", "notes", "status", "created_at", "updated_at") VALUES ('小林 美咲', 'コバヤシ ミサキ', '2015-12-18', '女', '140-0001', '東京都品川区北品川1-6-7', '', '退籍', '2026-04-24 00:10:04.566597', '2026-04-24 00:10:04.566597') RETURNING "id" /*application='ChildrenSupport'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='ChildrenSupport'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='ChildrenSupport'*/[0m
+  [1m[36mGuardian Create (0.9ms)[0m  [1m[32mINSERT INTO "guardians" ("child_id", "name", "name_kana", "relationship", "phone", "email", "address", "created_at", "updated_at") VALUES (1, '田中 一郎', 'タナカ イチロウ', '父', '090-1111-2222', 'tanaka@example.com', '東京都新宿区新宿1-1-1', '2026-04-24 00:10:04.578310', '2026-04-24 00:10:04.578310') RETURNING "id" /*application='ChildrenSupport'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='ChildrenSupport'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='ChildrenSupport'*/[0m
+  [1m[36mGuardian Create (0.8ms)[0m  [1m[32mINSERT INTO "guardians" ("child_id", "name", "name_kana", "relationship", "phone", "email", "address", "created_at", "updated_at") VALUES (1, '田中 幸子', 'タナカ サチコ', '母', '090-2222-3333', 'tanaka-m@example.com', '東京都新宿区新宿1-1-1', '2026-04-24 00:10:04.580822', '2026-04-24 00:10:04.580822') RETURNING "id" /*application='ChildrenSupport'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='ChildrenSupport'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='ChildrenSupport'*/[0m
+  [1m[36mGuardian Create (0.8ms)[0m  [1m[32mINSERT INTO "guardians" ("child_id", "name", "name_kana", "relationship", "phone", "email", "address", "created_at", "updated_at") VALUES (2, '鈴木 次郎', 'スズキ ジロウ', '父', '090-3333-4444', 'suzuki@example.com', '東京都渋谷区神宮前1-2-3', '2026-04-24 00:10:04.583274', '2026-04-24 00:10:04.583274') RETURNING "id" /*application='ChildrenSupport'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='ChildrenSupport'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='ChildrenSupport'*/[0m
+  [1m[36mGuardian Create (0.9ms)[0m  [1m[32mINSERT INTO "guardians" ("child_id", "name", "name_kana", "relationship", "phone", "email", "address", "created_at", "updated_at") VALUES (3, '佐藤 三郎', 'サトウ サブロウ', '父', '090-4444-5555', 'sato@example.com', '東京都墨田区吾妻橋1-3-5', '2026-04-24 00:10:04.585584', '2026-04-24 00:10:04.585584') RETURNING "id" /*application='ChildrenSupport'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='ChildrenSupport'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='ChildrenSupport'*/[0m
+  [1m[36mGuardian Create (0.8ms)[0m  [1m[32mINSERT INTO "guardians" ("child_id", "name", "name_kana", "relationship", "phone", "email", "address", "created_at", "updated_at") VALUES (4, '山田 四郎', 'ヤマダ シロウ', '父', '090-5555-6666', 'yamada@example.com', '東京都豊島区西池袋1-4-2', '2026-04-24 00:10:04.588123', '2026-04-24 00:10:04.588123') RETURNING "id" /*application='ChildrenSupport'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='ChildrenSupport'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='ChildrenSupport'*/[0m
+  [1m[36mGuardian Create (0.7ms)[0m  [1m[32mINSERT INTO "guardians" ("child_id", "name", "name_kana", "relationship", "phone", "email", "address", "created_at", "updated_at") VALUES (5, '中村 五郎', 'ナカムラ ゴロウ', '父', '090-6666-7777', 'nakamura@example.com', '東京都台東区谷中1-5-3', '2026-04-24 00:10:04.590492', '2026-04-24 00:10:04.590492') RETURNING "id" /*application='ChildrenSupport'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='ChildrenSupport'*/[0m
+  [1m[36mGuardian Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "guardians" /*application='ChildrenSupport'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='ChildrenSupport'*/[0m
+  [1m[36mSupportRecord Create (0.7ms)[0m  [1m[32mINSERT INTO "support_records" ("child_id", "staff_name", "support_date", "category", "content", "result", "next_action", "created_at", "updated_at") VALUES (1, '佐々木 先生', '2026-04-01', '学習支援', '算数の宿題サポートを実施。掛け算の九九を練習した。理解度は良好。', '九九の2段から5段まで正確に言えるようになった。', '6段以降の練習を継続する。', '2026-04-24 00:10:04.604786', '2026-04-24 00:10:04.604786') RETURNING "id" /*application='ChildrenSupport'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='ChildrenSupport'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='ChildrenSupport'*/[0m
+  [1m[36mSupportRecord Create (0.7ms)[0m  [1m[32mINSERT INTO "support_records" ("child_id", "staff_name", "support_date", "category", "content", "result", "next_action", "created_at", "updated_at") VALUES (1, '田村 先生', '2026-04-10', '生活支援', '朝のルーティン確立のため、起床から登校までの流れを一緒に確認した。', '時間を意識して行動できるようになってきた。', '引き続き声かけを継続する。', '2026-04-24 00:10:04.607201', '2026-04-24 00:10:04.607201') RETURNING "id" /*application='ChildrenSupport'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='ChildrenSupport'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='ChildrenSupport'*/[0m
+  [1m[36mSupportRecord Create (0.7ms)[0m  [1m[32mINSERT INTO "support_records" ("child_id", "staff_name", "support_date", "category", "content", "result", "next_action", "created_at", "updated_at") VALUES (2, '佐々木 先生', '2026-04-05', '心理支援', '友人関係のトラブルについてカウンセリングを実施。気持ちを言語化する練習。', '自分の気持ちを少しずつ話せるようになってきた。', '週1回の面談を継続する。', '2026-04-24 00:10:04.610087', '2026-04-24 00:10:04.610087') RETURNING "id" /*application='ChildrenSupport'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='ChildrenSupport'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='ChildrenSupport'*/[0m
+  [1m[36mSupportRecord Create (0.7ms)[0m  [1m[32mINSERT INTO "support_records" ("child_id", "staff_name", "support_date", "category", "content", "result", "next_action", "created_at", "updated_at") VALUES (3, '山口 先生', '2026-04-08', '学習支援', '国語の読み書きサポート。漢字の練習を中心に実施。', '3年生の漢字50字中40字を正確に書けるようになった。', '残り10字を重点的に練習する。', '2026-04-24 00:10:04.612272', '2026-04-24 00:10:04.612272') RETURNING "id" /*application='ChildrenSupport'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='ChildrenSupport'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='ChildrenSupport'*/[0m
+  [1m[36mSupportRecord Create (0.7ms)[0m  [1m[32mINSERT INTO "support_records" ("child_id", "staff_name", "support_date", "category", "content", "result", "next_action", "created_at", "updated_at") VALUES (4, '田村 先生', '2026-04-15', '家族支援', '保護者との面談を実施。家庭での様子を確認。', '家庭でも安定して過ごせていることを確認。', '来月も面談予定。', '2026-04-24 00:10:04.614434', '2026-04-24 00:10:04.614434') RETURNING "id" /*application='ChildrenSupport'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='ChildrenSupport'*/[0m
+  [1m[36mSupportRecord Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "support_records" /*application='ChildrenSupport'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='ChildrenSupport'*/[0m
+  [1m[36mHealthRecord Create (0.7ms)[0m  [1m[32mINSERT INTO "health_records" ("child_id", "record_date", "height", "weight", "temperature", "condition", "notes", "created_at", "updated_at") VALUES (1, '2026-04-01', 122.5, 23.1, 36.4, '良好', '', '2026-04-24 00:10:04.622944', '2026-04-24 00:10:04.622944') RETURNING "id" /*application='ChildrenSupport'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='ChildrenSupport'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='ChildrenSupport'*/[0m
+  [1m[36mHealthRecord Create (0.8ms)[0m  [1m[32mINSERT INTO "health_records" ("child_id", "record_date", "height", "weight", "temperature", "condition", "notes", "created_at", "updated_at") VALUES (1, '2026-04-10', 122.5, 23.3, 36.6, '良好', '', '2026-04-24 00:10:04.625431', '2026-04-24 00:10:04.625431') RETURNING "id" /*application='ChildrenSupport'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='ChildrenSupport'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='ChildrenSupport'*/[0m
+  [1m[36mHealthRecord Create (0.9ms)[0m  [1m[32mINSERT INTO "health_records" ("child_id", "record_date", "height", "weight", "temperature", "condition", "notes", "created_at", "updated_at") VALUES (2, '2026-04-01', 116.0, 20.5, 36.8, '普通', '少し疲れ気味', '2026-04-24 00:10:04.628336', '2026-04-24 00:10:04.628336') RETURNING "id" /*application='ChildrenSupport'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='ChildrenSupport'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='ChildrenSupport'*/[0m
+  [1m[36mHealthRecord Create (0.9ms)[0m  [1m[32mINSERT INTO "health_records" ("child_id", "record_date", "height", "weight", "temperature", "condition", "notes", "created_at", "updated_at") VALUES (2, '2026-04-08', 116.0, 20.4, 37.1, '要観察', '微熱あり。保護者に連絡済み。', '2026-04-24 00:10:04.631215', '2026-04-24 00:10:04.631215') RETURNING "id" /*application='ChildrenSupport'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='ChildrenSupport'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='ChildrenSupport'*/[0m
+  [1m[36mHealthRecord Create (0.9ms)[0m  [1m[32mINSERT INTO "health_records" ("child_id", "record_date", "height", "weight", "temperature", "condition", "notes", "created_at", "updated_at") VALUES (3, '2026-04-05', 130.2, 28.0, 36.3, '良好', '', '2026-04-24 00:10:04.634019', '2026-04-24 00:10:04.634019') RETURNING "id" /*application='ChildrenSupport'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='ChildrenSupport'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='ChildrenSupport'*/[0m
+  [1m[36mHealthRecord Create (1.0ms)[0m  [1m[32mINSERT INTO "health_records" ("child_id", "record_date", "height", "weight", "temperature", "condition", "notes", "created_at", "updated_at") VALUES (4, '2026-04-01', 108.5, 18.2, 36.5, '良好', '', '2026-04-24 00:10:04.637099', '2026-04-24 00:10:04.637099') RETURNING "id" /*application='ChildrenSupport'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='ChildrenSupport'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='ChildrenSupport'*/[0m
+  [1m[36mHealthRecord Create (0.9ms)[0m  [1m[32mINSERT INTO "health_records" ("child_id", "record_date", "height", "weight", "temperature", "condition", "notes", "created_at", "updated_at") VALUES (5, '2026-03-15', 138.0, 32.5, 36.7, '良好', '元気', '2026-04-24 00:10:04.639976', '2026-04-24 00:10:04.639976') RETURNING "id" /*application='ChildrenSupport'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='ChildrenSupport'*/[0m
+  [1m[36mHealthRecord Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "health_records" /*application='ChildrenSupport'*/[0m
+  [1m[36mChild Count (1.3ms)[0m  [1m[34mSELECT COUNT(*) FROM "children" /*application='ChildrenSupport'*/[0m
+  [1m[36mSupportRecord Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "support_records" /*application='ChildrenSupport'*/[0m
+  [1m[36mHealthRecord Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "health_records" /*application='ChildrenSupport'*/[0m

@@ -1,0 +1,19 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  child: one
+  name: MyString
+  name_kana: MyString
+  relationship: MyString
+  phone: MyString
+  email: MyString
+  address: MyString
+
+two:
+  child: two
+  name: MyString
+  name_kana: MyString
+  relationship: MyString
+  phone: MyString
+  email: MyString
+  address: MyString

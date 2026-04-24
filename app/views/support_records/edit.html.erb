@@ -1,0 +1,18 @@
+<% content_for :title, "支援記録 編集" %>
+
+<div class="mb-4">
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><%= link_to "支援記録一覧", support_records_path %></li>
+      <li class="breadcrumb-item"><%= link_to @support_record.child.name, @support_record %></li>
+      <li class="breadcrumb-item active">編集</li>
+    </ol>
+  </nav>
+  <h2 class="fw-bold text-info"><i class="bi bi-pencil-square me-2"></i>支援記録を編集</h2>
+</div>
+
+<div class="card border-0 shadow-sm">
+  <div class="card-body p-4">
+    <%= render "form", support_record: @support_record %>
+  </div>
+</div>

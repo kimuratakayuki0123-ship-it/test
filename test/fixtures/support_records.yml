@@ -1,0 +1,19 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  child: one
+  staff_name: MyString
+  support_date: 2026-04-24
+  category: MyString
+  content: MyText
+  result: MyText
+  next_action: MyText
+
+two:
+  child: two
+  staff_name: MyString
+  support_date: 2026-04-24
+  category: MyString
+  content: MyText
+  result: MyText
+  next_action: MyText

@@ -1,0 +1,79 @@
+<% content_for :title, "健康記録詳細" %>
+
+<div class="mb-4">
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><%= link_to "健康記録一覧", health_records_path %></li>
+      <li class="breadcrumb-item active">詳細</li>
+    </ol>
+  </nav>
+  <div class="d-flex justify-content-between align-items-start">
+    <h2 class="fw-bold text-warning"><i class="bi bi-heart-pulse me-2"></i>健康記録詳細</h2>
+    <div class="d-flex gap-2">
+      <%= link_to edit_health_record_path(@health_record), class: "btn btn-outline-secondary" do %>
+        <i class="bi bi-pencil me-1"></i>編集
+      <% end %>
+      <%= button_to @health_record, method: :delete,
+          form: { data: { turbo_confirm: "この健康記録を削除しますか？" } },
+          class: "btn btn-outline-danger" do %>
+        <i class="bi bi-trash me-1"></i>削除
+      <% end %>
+    </div>
+  </div>
+</div>
+
+<div class="card border-0 shadow-sm">
+  <div class="card-body">
+    <div class="row g-4 text-center mb-4">
+      <div class="col-md-3">
+        <div class="bg-light rounded p-3">
+          <p class="text-muted mb-1 small">対象児童</p>
+          <p class="fw-bold mb-0"><%= link_to @health_record.child.name, @health_record.child, class: "text-decoration-none" %></p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="bg-light rounded p-3">
+          <p class="text-muted mb-1 small">記録日</p>
+          <p class="fw-bold mb-0"><%= @health_record.record_date&.strftime("%Y年%m月%d日") %></p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="bg-light rounded p-3">
+          <p class="text-muted mb-1 small">体調</p>
+          <p class="mb-0">
+            <span class="badge fs-6 <%= @health_record.condition == '良好' ? 'bg-success' : @health_record.condition == '不良' ? 'bg-danger' : @health_record.condition == '要観察' ? 'bg-danger' : 'bg-warning' %>">
+              <%= @health_record.condition.presence || "—" %>
+            </span>
+          </p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="bg-light rounded p-3">
+          <p class="text-muted mb-1 small">体温</p>
+          <p class="fw-bold mb-0 fs-4"><%= @health_record.temperature ? "#{@health_record.temperature}℃" : "—" %></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4 text-center mb-4">
+      <div class="col-md-6">
+        <div class="border rounded p-3">
+          <p class="text-muted mb-1 small">身長</p>
+          <p class="fw-bold mb-0 fs-3"><%= @health_record.height ? "#{@health_record.height} cm" : "—" %></p>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="border rounded p-3">
+          <p class="text-muted mb-1 small">体重</p>
+          <p class="fw-bold mb-0 fs-3"><%= @health_record.weight ? "#{@health_record.weight} kg" : "—" %></p>
+        </div>
+      </div>
+    </div>
+
+    <% if @health_record.notes.present? %>
+      <hr>
+      <p class="text-muted mb-1 small fw-semibold"><i class="bi bi-sticky me-1"></i>備考</p>
+      <div class="bg-light rounded p-3"><%= @health_record.notes %></div>
+    <% end %>
+  </div>
+</div>

@@ -1,0 +1,19 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  child: one
+  record_date: 2026-04-24
+  height: 9.99
+  weight: 9.99
+  temperature: 9.99
+  condition: MyString
+  notes: MyText
+
+two:
+  child: two
+  record_date: 2026-04-24
+  height: 9.99
+  weight: 9.99
+  temperature: 9.99
+  condition: MyString
+  notes: MyText

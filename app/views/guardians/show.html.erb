@@ -1,0 +1,51 @@
+<% content_for :title, "保護者情報詳細" %>
+
+<div class="mb-4">
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><%= link_to "子ども一覧", children_path %></li>
+      <li class="breadcrumb-item"><%= link_to @guardian.child.name, @guardian.child %></li>
+      <li class="breadcrumb-item active">保護者情報</li>
+    </ol>
+  </nav>
+  <div class="d-flex justify-content-between align-items-start">
+    <h2 class="fw-bold text-success"><i class="bi bi-person me-2"></i><%= @guardian.name %></h2>
+    <div class="d-flex gap-2">
+      <%= link_to edit_guardian_path(@guardian), class: "btn btn-outline-secondary" do %>
+        <i class="bi bi-pencil me-1"></i>編集
+      <% end %>
+      <%= button_to @guardian, method: :delete,
+          form: { data: { turbo_confirm: "この保護者情報を削除しますか？" } },
+          class: "btn btn-outline-danger" do %>
+        <i class="bi bi-trash me-1"></i>削除
+      <% end %>
+    </div>
+  </div>
+</div>
+
+<div class="card border-0 shadow-sm">
+  <div class="card-body">
+    <dl class="row">
+      <dt class="col-sm-3 text-muted">対象児童</dt>
+      <dd class="col-sm-9 fw-semibold"><%= link_to @guardian.child.name, @guardian.child, class: "text-decoration-none" %></dd>
+
+      <dt class="col-sm-3 text-muted">氏名</dt>
+      <dd class="col-sm-9"><%= @guardian.name %></dd>
+
+      <dt class="col-sm-3 text-muted">フリガナ</dt>
+      <dd class="col-sm-9"><%= @guardian.name_kana.presence || "—" %></dd>
+
+      <dt class="col-sm-3 text-muted">続柄</dt>
+      <dd class="col-sm-9"><span class="badge bg-light text-dark border"><%= @guardian.relationship %></span></dd>
+
+      <dt class="col-sm-3 text-muted">電話番号</dt>
+      <dd class="col-sm-9"><%= @guardian.phone.presence || "—" %></dd>
+
+      <dt class="col-sm-3 text-muted">メールアドレス</dt>
+      <dd class="col-sm-9"><%= @guardian.email.presence || "—" %></dd>
+
+      <dt class="col-sm-3 text-muted">住所</dt>
+      <dd class="col-sm-9"><%= @guardian.address.presence || "—" %></dd>
+    </dl>
+  </div>
+</div>

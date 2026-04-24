@@ -1,0 +1,2 @@
+module SupportRecordsHelper
+end

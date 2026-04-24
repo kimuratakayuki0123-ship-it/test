@@ -1,0 +1,62 @@
+<%= form_with(model: health_record) do |form| %>
+  <% if health_record.errors.any? %>
+    <div class="alert alert-danger">
+      <i class="bi bi-exclamation-triangle-fill me-2"></i>
+      <strong><%= health_record.errors.count %>件のエラーがあります:</strong>
+      <ul class="mb-0 mt-2">
+        <% health_record.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="row g-3">
+    <div class="col-md-6">
+      <%= form.label :child_id, "対象児童", class: "form-label fw-semibold" %>
+      <span class="badge bg-danger ms-1">必須</span>
+      <%= form.select :child_id,
+          Child.order(:name_kana).map { |c| ["#{c.name}（#{c.name_kana}）", c.id] },
+          { include_blank: "選択してください" },
+          class: "form-select" %>
+    </div>
+
+    <div class="col-md-6">
+      <%= form.label :record_date, "記録日", class: "form-label fw-semibold" %>
+      <span class="badge bg-danger ms-1">必須</span>
+      <%= form.date_field :record_date, class: "form-control" %>
+    </div>
+
+    <div class="col-md-4">
+      <%= form.label :condition, "体調", class: "form-label fw-semibold" %>
+      <%= form.select :condition,
+          [["選択してください", ""]] + HealthRecord::CONDITIONS,
+          {}, class: "form-select" %>
+    </div>
+
+    <div class="col-md-4">
+      <%= form.label :temperature, "体温 (℃)", class: "form-label fw-semibold" %>
+      <%= form.number_field :temperature, class: "form-control", step: 0.1, min: 30, max: 45, placeholder: "例：36.5" %>
+    </div>
+
+    <div class="col-md-4">
+      <%= form.label :height, "身長 (cm)", class: "form-label fw-semibold" %>
+      <%= form.number_field :height, class: "form-control", step: 0.1, min: 0, placeholder: "例：120.5" %>
+    </div>
+
+    <div class="col-md-4">
+      <%= form.label :weight, "体重 (kg)", class: "form-label fw-semibold" %>
+      <%= form.number_field :weight, class: "form-control", step: 0.1, min: 0, placeholder: "例：25.0" %>
+    </div>
+
+    <div class="col-12">
+      <%= form.label :notes, "備考", class: "form-label fw-semibold" %>
+      <%= form.text_area :notes, class: "form-control", rows: 3, placeholder: "特記事項があれば入力してください" %>
+    </div>
+
+    <div class="col-12 d-flex gap-2">
+      <%= form.submit health_record.new_record? ? "登録する" : "更新する", class: "btn btn-warning text-white" %>
+      <%= link_to "キャンセル", health_records_path, class: "btn btn-outline-secondary" %>
+    </div>
+  </div>
+<% end %>

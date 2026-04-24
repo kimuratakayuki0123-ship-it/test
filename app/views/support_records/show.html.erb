@@ -1,0 +1,67 @@
+<% content_for :title, "支援記録詳細" %>
+
+<div class="mb-4">
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><%= link_to "支援記録一覧", support_records_path %></li>
+      <li class="breadcrumb-item active">詳細</li>
+    </ol>
+  </nav>
+  <div class="d-flex justify-content-between align-items-start">
+    <h2 class="fw-bold text-info"><i class="bi bi-journal-text me-2"></i>支援記録詳細</h2>
+    <div class="d-flex gap-2">
+      <%= link_to edit_support_record_path(@support_record), class: "btn btn-outline-secondary" do %>
+        <i class="bi bi-pencil me-1"></i>編集
+      <% end %>
+      <%= button_to @support_record, method: :delete,
+          form: { data: { turbo_confirm: "この支援記録を削除しますか？" } },
+          class: "btn btn-outline-danger" do %>
+        <i class="bi bi-trash me-1"></i>削除
+      <% end %>
+    </div>
+  </div>
+</div>
+
+<div class="card border-0 shadow-sm">
+  <div class="card-body">
+    <div class="row g-3 mb-4">
+      <div class="col-md-3">
+        <p class="text-muted mb-1 small fw-semibold">対象児童</p>
+        <p class="fw-bold fs-5 mb-0"><%= link_to @support_record.child.name, @support_record.child, class: "text-decoration-none" %></p>
+      </div>
+      <div class="col-md-3">
+        <p class="text-muted mb-1 small fw-semibold">支援日</p>
+        <p class="fw-bold fs-5 mb-0"><%= @support_record.support_date&.strftime("%Y年%m月%d日") %></p>
+      </div>
+      <div class="col-md-3">
+        <p class="text-muted mb-1 small fw-semibold">カテゴリ</p>
+        <p class="mb-0"><span class="badge bg-secondary fs-6"><%= @support_record.category %></span></p>
+      </div>
+      <div class="col-md-3">
+        <p class="text-muted mb-1 small fw-semibold">担当者</p>
+        <p class="fw-bold fs-5 mb-0"><%= @support_record.staff_name %></p>
+      </div>
+    </div>
+
+    <hr>
+
+    <div class="mb-3">
+      <p class="text-muted mb-1 small fw-semibold"><i class="bi bi-chat-text me-1"></i>支援内容</p>
+      <div class="bg-light rounded p-3"><%= @support_record.content %></div>
+    </div>
+
+    <% if @support_record.result.present? %>
+      <div class="mb-3">
+        <p class="text-muted mb-1 small fw-semibold"><i class="bi bi-check2-circle me-1"></i>結果・経過</p>
+        <div class="bg-light rounded p-3"><%= @support_record.result %></div>
+      </div>
+    <% end %>
+
+    <% if @support_record.next_action.present? %>
+      <div class="mb-3">
+        <p class="text-muted mb-1 small fw-semibold"><i class="bi bi-arrow-right-circle me-1"></i>今後の対応</p>
+        <div class="bg-light rounded p-3"><%= @support_record.next_action %></div>
+      </div>
+    <% end %>
+  </div>
+</div>

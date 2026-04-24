@@ -1,0 +1,17 @@
+<% content_for :title, "健康記録 新規登録" %>
+
+<div class="mb-4">
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><%= link_to "健康記録一覧", health_records_path %></li>
+      <li class="breadcrumb-item active">新規登録</li>
+    </ol>
+  </nav>
+  <h2 class="fw-bold text-warning"><i class="bi bi-heart-pulse me-2"></i>健康記録 新規登録</h2>
+</div>
+
+<div class="card border-0 shadow-sm">
+  <div class="card-body p-4">
+    <%= render "form", health_record: @health_record %>
+  </div>
+</div>

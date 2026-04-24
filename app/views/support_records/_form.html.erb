@@ -1,0 +1,63 @@
+<%= form_with(model: support_record) do |form| %>
+  <% if support_record.errors.any? %>
+    <div class="alert alert-danger">
+      <i class="bi bi-exclamation-triangle-fill me-2"></i>
+      <strong><%= support_record.errors.count %>件のエラーがあります:</strong>
+      <ul class="mb-0 mt-2">
+        <% support_record.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="row g-3">
+    <div class="col-md-6">
+      <%= form.label :child_id, "対象児童", class: "form-label fw-semibold" %>
+      <span class="badge bg-danger ms-1">必須</span>
+      <%= form.select :child_id,
+          Child.order(:name_kana).map { |c| ["#{c.name}（#{c.name_kana}）", c.id] },
+          { include_blank: "選択してください" },
+          class: "form-select" %>
+    </div>
+
+    <div class="col-md-6">
+      <%= form.label :support_date, "支援日", class: "form-label fw-semibold" %>
+      <span class="badge bg-danger ms-1">必須</span>
+      <%= form.date_field :support_date, class: "form-control" %>
+    </div>
+
+    <div class="col-md-6">
+      <%= form.label :category, "カテゴリ", class: "form-label fw-semibold" %>
+      <%= form.select :category,
+          [["選択してください", ""]] + SupportRecord::CATEGORIES,
+          {}, class: "form-select" %>
+    </div>
+
+    <div class="col-md-6">
+      <%= form.label :staff_name, "担当者名", class: "form-label fw-semibold" %>
+      <%= form.text_field :staff_name, class: "form-control", placeholder: "担当者名を入力" %>
+    </div>
+
+    <div class="col-12">
+      <%= form.label :content, "支援内容", class: "form-label fw-semibold" %>
+      <span class="badge bg-danger ms-1">必須</span>
+      <%= form.text_area :content, class: "form-control", rows: 4, placeholder: "支援内容を詳しく記入してください" %>
+    </div>
+
+    <div class="col-12">
+      <%= form.label :result, "結果・経過", class: "form-label fw-semibold" %>
+      <%= form.text_area :result, class: "form-control", rows: 3, placeholder: "支援の結果や経過を記入してください" %>
+    </div>
+
+    <div class="col-12">
+      <%= form.label :next_action, "今後の対応", class: "form-label fw-semibold" %>
+      <%= form.text_area :next_action, class: "form-control", rows: 3, placeholder: "次回以降の対応方針を記入してください" %>
+    </div>
+
+    <div class="col-12 d-flex gap-2">
+      <%= form.submit support_record.new_record? ? "登録する" : "更新する", class: "btn btn-info text-white" %>
+      <%= link_to "キャンセル", support_records_path, class: "btn btn-outline-secondary" %>
+    </div>
+  </div>
+<% end %>

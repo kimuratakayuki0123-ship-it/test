@@ -1,0 +1,63 @@
+<%= form_with(model: guardian) do |form| %>
+  <% if guardian.errors.any? %>
+    <div class="alert alert-danger">
+      <i class="bi bi-exclamation-triangle-fill me-2"></i>
+      <strong><%= guardian.errors.count %>件のエラーがあります:</strong>
+      <ul class="mb-0 mt-2">
+        <% guardian.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="row g-3">
+    <div class="col-12">
+      <%= form.label :child_id, "対象児童", class: "form-label fw-semibold" %>
+      <span class="badge bg-danger ms-1">必須</span>
+      <%= form.select :child_id,
+          Child.order(:name_kana).map { |c| ["#{c.name}（#{c.name_kana}）", c.id] },
+          { include_blank: "選択してください" },
+          class: "form-select" %>
+    </div>
+
+    <div class="col-md-6">
+      <%= form.label :name, "氏名", class: "form-label fw-semibold" %>
+      <span class="badge bg-danger ms-1">必須</span>
+      <%= form.text_field :name, class: "form-control", placeholder: "例：山田 花子" %>
+    </div>
+
+    <div class="col-md-6">
+      <%= form.label :name_kana, "フリガナ", class: "form-label fw-semibold" %>
+      <%= form.text_field :name_kana, class: "form-control", placeholder: "例：ヤマダ ハナコ" %>
+    </div>
+
+    <div class="col-md-4">
+      <%= form.label :relationship, "続柄", class: "form-label fw-semibold" %>
+      <span class="badge bg-danger ms-1">必須</span>
+      <%= form.select :relationship,
+          [["選択してください", ""]] + Guardian::RELATIONSHIPS,
+          {}, class: "form-select" %>
+    </div>
+
+    <div class="col-md-4">
+      <%= form.label :phone, "電話番号", class: "form-label fw-semibold" %>
+      <%= form.tel_field :phone, class: "form-control", placeholder: "例：090-1234-5678" %>
+    </div>
+
+    <div class="col-md-4">
+      <%= form.label :email, "メールアドレス", class: "form-label fw-semibold" %>
+      <%= form.email_field :email, class: "form-control", placeholder: "例：hanako@example.com" %>
+    </div>
+
+    <div class="col-12">
+      <%= form.label :address, "住所", class: "form-label fw-semibold" %>
+      <%= form.text_field :address, class: "form-control", placeholder: "例：東京都新宿区..." %>
+    </div>
+
+    <div class="col-12 d-flex gap-2">
+      <%= form.submit guardian.new_record? ? "登録する" : "更新する", class: "btn btn-success" %>
+      <%= link_to "キャンセル", guardians_path, class: "btn btn-outline-secondary" %>
+    </div>
+  </div>
+<% end %>

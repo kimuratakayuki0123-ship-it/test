@@ -1,0 +1,18 @@
+<% content_for :title, "子ども情報編集" %>
+
+<div class="mb-4">
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><%= link_to "子ども一覧", children_path %></li>
+      <li class="breadcrumb-item"><%= link_to @child.name, @child %></li>
+      <li class="breadcrumb-item active">編集</li>
+    </ol>
+  </nav>
+  <h2 class="fw-bold text-primary"><i class="bi bi-pencil-square me-2"></i><%= @child.name %> の情報を編集</h2>
+</div>
+
+<div class="card border-0 shadow-sm">
+  <div class="card-body p-4">
+    <%= render "form", child: @child %>
+  </div>
+</div>

@@ -1,0 +1,64 @@
+<%= form_with(model: child, class: "needs-validation") do |form| %>
+  <% if child.errors.any? %>
+    <div class="alert alert-danger">
+      <i class="bi bi-exclamation-triangle-fill me-2"></i>
+      <strong><%= child.errors.count %>件のエラーがあります:</strong>
+      <ul class="mb-0 mt-2">
+        <% child.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="row g-3">
+    <div class="col-md-6">
+      <%= form.label :name, "氏名", class: "form-label fw-semibold" %>
+      <span class="badge bg-danger ms-1">必須</span>
+      <%= form.text_field :name, class: "form-control", placeholder: "例：山田 太郎" %>
+    </div>
+
+    <div class="col-md-6">
+      <%= form.label :name_kana, "フリガナ", class: "form-label fw-semibold" %>
+      <%= form.text_field :name_kana, class: "form-control", placeholder: "例：ヤマダ タロウ" %>
+    </div>
+
+    <div class="col-md-4">
+      <%= form.label :birthdate, "生年月日", class: "form-label fw-semibold" %>
+      <span class="badge bg-danger ms-1">必須</span>
+      <%= form.date_field :birthdate, class: "form-control" %>
+    </div>
+
+    <div class="col-md-4">
+      <%= form.label :gender, "性別", class: "form-label fw-semibold" %>
+      <%= form.select :gender, [["選択してください", ""]] + Child::GENDERS,
+          {}, class: "form-select" %>
+    </div>
+
+    <div class="col-md-4">
+      <%= form.label :status, "在籍状況", class: "form-label fw-semibold" %>
+      <%= form.select :status, [["選択してください", ""]] + Child::STATUSES,
+          {}, class: "form-select" %>
+    </div>
+
+    <div class="col-md-3">
+      <%= form.label :postal_code, "郵便番号", class: "form-label fw-semibold" %>
+      <%= form.text_field :postal_code, class: "form-control", placeholder: "例：123-4567" %>
+    </div>
+
+    <div class="col-md-9">
+      <%= form.label :address, "住所", class: "form-label fw-semibold" %>
+      <%= form.text_field :address, class: "form-control", placeholder: "例：東京都新宿区..." %>
+    </div>
+
+    <div class="col-12">
+      <%= form.label :notes, "備考", class: "form-label fw-semibold" %>
+      <%= form.text_area :notes, class: "form-control", rows: 4, placeholder: "特記事項があれば入力してください" %>
+    </div>
+
+    <div class="col-12 d-flex gap-2">
+      <%= form.submit child.new_record? ? "登録する" : "更新する", class: "btn btn-primary" %>
+      <%= link_to "キャンセル", children_path, class: "btn btn-outline-secondary" %>
+    </div>
+  </div>
+<% end %>

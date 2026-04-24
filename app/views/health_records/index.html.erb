@@ -1,0 +1,63 @@
+<% content_for :title, "健康記録一覧" %>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2 class="fw-bold text-warning mb-0"><i class="bi bi-heart-pulse me-2"></i>健康記録一覧</h2>
+  <%= link_to new_health_record_path, class: "btn btn-warning text-white" do %>
+    <i class="bi bi-plus-lg me-1"></i>新規登録
+  <% end %>
+</div>
+
+<% if @health_records.any? %>
+  <div class="card border-0 shadow-sm">
+    <div class="table-responsive">
+      <table class="table table-hover mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>記録日</th>
+            <th>対象児童</th>
+            <th>体調</th>
+            <th>身長</th>
+            <th>体重</th>
+            <th>体温</th>
+            <th class="text-end">操作</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @health_records.each do |record| %>
+            <tr>
+              <td><%= record.record_date&.strftime("%Y/%m/%d") %></td>
+              <td><%= link_to record.child.name, record.child, class: "text-decoration-none fw-semibold" %></td>
+              <td>
+                <span class="badge <%= record.condition == '良好' ? 'bg-success' : record.condition == '不良' ? 'bg-danger' : record.condition == '要観察' ? 'bg-danger' : 'bg-warning' %>">
+                  <%= record.condition %>
+                </span>
+              </td>
+              <td><%= record.height ? "#{record.height}cm" : "—" %></td>
+              <td><%= record.weight ? "#{record.weight}kg" : "—" %></td>
+              <td><%= record.temperature ? "#{record.temperature}℃" : "—" %></td>
+              <td class="text-end">
+                <%= link_to record, class: "btn btn-sm btn-outline-warning me-1" do %>
+                  <i class="bi bi-eye"></i>
+                <% end %>
+                <%= link_to edit_health_record_path(record), class: "btn btn-sm btn-outline-secondary me-1" do %>
+                  <i class="bi bi-pencil"></i>
+                <% end %>
+                <%= button_to record, method: :delete,
+                    form: { data: { turbo_confirm: "この健康記録を削除しますか？" } },
+                    class: "btn btn-sm btn-outline-danger" do %>
+                  <i class="bi bi-trash"></i>
+                <% end %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+    <div class="card-footer text-muted">合計 <%= @health_records.count %> 件</div>
+  </div>
+<% else %>
+  <div class="text-center py-5">
+    <i class="bi bi-heart display-1 text-muted"></i>
+    <p class="text-muted mt-3">健康記録がありません</p>
+  </div>
+<% end %>
